@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WakeHub Obfuscator v15.0</title>
+<style>
+:root{color-scheme:dark;--bg:#07080b;--p:#11131a;--p2:#0a0c11;--line:#292d38;--t:#f7f8fb;--m:#9da5b4;--a:#7658ff;--a2:#5839e8;--ok:#46dc91;--bad:#ff6278}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 18% 0,#19132d 0,transparent 35%),var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--t)}
+.wrap{max-width:1320px;margin:auto;padding:28px 20px 46px}.head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0 0 4px;font-size:25px}.sub{margin:0;color:var(--m);font-size:13px}.badge{font-size:12px;color:#cec5ff;background:#19142e;border:1px solid #413965;padding:7px 11px;border-radius:999px}
+.card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#12141c,#0c0e13);overflow:hidden;box-shadow:0 18px 50px #0005}.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 14px;border-bottom:1px solid var(--line)}
+button{border:1px solid var(--line);border-radius:10px;background:#171a23;color:var(--t);padding:10px 13px;font:inherit;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:wait}.primary{background:linear-gradient(135deg,var(--a),var(--a2));border-color:#7965e8}
+.spacer{flex:1}.state{font-size:12px;color:var(--m)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}.dot.bad{background:var(--bad)}
+.grid{display:grid;grid-template-columns:1fr 1fr;min-height:620px}.pane{display:flex;flex-direction:column;min-width:0}.pane:first-child{border-right:1px solid var(--line)}.ph{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--m)}
+textarea{width:100%;height:100%;min-height:575px;resize:vertical;border:0;outline:0;background:var(--p2);color:#eaf0ff;padding:16px;font:13px/1.55 "Cascadia Code",Consolas,Monaco,monospace;tab-size:4}#output{background:#090b10}
+.stats{display:flex;gap:18px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--m)}.stats b{color:var(--t)}.note{margin-top:14px;color:var(--m);font-size:12px;line-height:1.55}.note strong{color:var(--t)}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.pane:first-child{border-right:0;border-bottom:1px solid var(--line)}textarea{min-height:390px}}
+</style></head><body>
+<div class="wrap">
+ <div class="head">
+   <div><h1>WakeHub Obfuscator v15.0</h1><p class="sub">Polymorphic Luau VM protection — static Cloudflare build.</p></div>
+   <div class="badge">MAXIMUM VM • V6 ENGINE</div>
+ </div>
+ <div class="card">
+  <div class="tools">
+    <button id="go" class="primary">Obfuscate with Maximum VM</button>
+    <button id="copy">Copy output</button><button id="download">Download .lua</button><button id="clear">Clear</button>
+    <div class="spacer"></div><span class="state" id="state"><span class="dot"></span>Ready</span>
+  </div>
+  <div class="grid">
+   <section class="pane"><div class="ph"><span>INPUT LUAU</span><span id="inSize">0 bytes</span></div><textarea id="input" spellcheck="false" placeholder='local Players = game:GetService("Players")
+local part = Instance.new("Part")
+part.Parent = workspace
+print(Players.LocalPlayer)'></textarea></section>
+   <section class="pane"><div class="ph"><span>WAKEHUB-PROTECTED OUTPUT</span><span id="outSize">0 bytes</span></div><textarea id="output" readonly spellcheck="false" placeholder="Protected output appears here..."></textarea></section>
+  </div>
+  <div class="stats">
+    <span>Seed: <b id="seed">—</b></span>
+    <span>VM functions: <b id="funcs">—</b></span>
+    <span>Instructions: <b id="instructions">—</b></span>
+    <span>Constants: <b id="constants">—</b></span>
+    <span>Encrypted payload: <b id="binary">—</b></span>
+    <span>Integrity: <b id="checksum">—</b></span>
+    <span>Output scale: <b id="ratio">—</b></span>
+    <span>Compile: <b id="time">—</b></span>
+  </div>
+ </div>
+ <div class="note"><strong>V6 engine:</strong> custom VM bytecode, randomized opcodes, per-function opcode masks, shuffled payload chunks, dual-state byte encryption, randomized encoding alphabet, randomized runtime identifiers, opaque unreachable VM functions, integrity verification, and per-build polymorphism. Output size scales with the source rather than forcing every script to one fixed size.</div>
+</div>
+<script src="app.js"></script>
+</body></html>
